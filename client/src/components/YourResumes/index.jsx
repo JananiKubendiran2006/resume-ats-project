@@ -1,3 +1,4 @@
+import { API_URL } from "../../config";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../Navbar";
@@ -40,7 +41,7 @@ const YourResumes = () => {
       const formData = new FormData();
       formData.append("resume", selectedFile);
 
-      const uploadResponse = await fetch("http://localhost:5000/resume/upload", {
+      const uploadResponse = await fetch(`${API_URL}/resume/upload`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -60,7 +61,7 @@ const YourResumes = () => {
         jobDescription: jobDescription,
       };
 
-      const analyzeResponse = await fetch("http://localhost:5000/resume/analyze", {
+      const analyzeResponse = await fetch(`${API_URL}/resume/analyze`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

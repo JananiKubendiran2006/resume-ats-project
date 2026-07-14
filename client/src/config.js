@@ -1,0 +1,1 @@
+export const API_URL = "https://resume-ats-project-zc2u.onrender.com";
