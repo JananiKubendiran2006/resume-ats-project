@@ -29,10 +29,14 @@ export const analyzeWithGemini = async (resumeText, jobDescription) => {
 
     const data = await response.json();
 
+    console.log("Gemini raw response:", JSON.stringify(data));
+
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!rawText) {
-      throw new Error("Empty Gemini response");
+      throw new Error(
+        "Empty Gemini response. Full response: " + JSON.stringify(data)
+      );
     }
 
     try {
